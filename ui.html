@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoPulse · Review time lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#182d39;font:15px/1.5 system-ui,sans-serif}header{background:#102c37;color:white}header>div,main{max-width:1120px;margin:auto;padding:0 28px}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}header>div{height:72px}strong{font-size:21px;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}nav{justify-content:start;gap:24px}button,input,select{font:inherit;border:1px solid #ced9da;background:white;color:inherit;border-radius:8px;padding:11px 12px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.95)}nav button{padding:8px 0;border:0;border-radius:0;border-bottom:2px solid transparent;color:#adc1c5;background:transparent}nav button.active{border-color:#67e6be;color:white}h1{font-size:clamp(29px,4vw,39px);letter-spacing:-1.6px;margin:4px 0 6px;line-height:1.2}h2{font-size:18px;letter-spacing:-.45px;margin:0 0 12px}p{margin:5px 0 14px}.muted,small{color:#516b76}small{font-size:13px;display:block}.eyebrow{font:700 12px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:#00725b}.intro{padding:32px 0 12px}.card{background:white;border:1px solid #dce4e6;border-radius:15px;padding:23px;box-shadow:0 3px 5px #0f293303;margin-bottom:16px}.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:18px}.primary{background:#006b56;color:white;border-color:#006b56}.bar{display:flex;gap:10px}.bar input{flex:1}.chip{font:600 12px ui-monospace,monospace;background:#e3f6ef;color:#006b56;border-radius:5px;padding:5px 9px}.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:13px;font-weight:600}label input,select{width:100%;margin-top:5px;font-size:15px;font-weight:400}.form label:last-child,.full{grid-column:1/-1}.full{width:100%;margin:16px 0 10px}.result{background:#103844;color:white;position:relative;overflow:hidden}.result small{color:#c0d7df}.result .eyebrow{color:#81edc8}.big{font-size:54px;letter-spacing:-2px;font-weight:650;line-height:1.4}.track{height:8px;border-radius:5px;position:relative;background:#38606b;margin:14px 0 7px}.track b{display:block;height:100%;border-radius:6px;background:#70e2bc}.track i{width:2px;height:20px;background:#fff;position:absolute;top:-6px}.rule{border-top:1px solid #ffffff35;margin:17px 0}.warn{background:#fff4de;color:#704818;padding:11px 15px;border-radius:8px;font-size:13px;margin:12px 0}.link{color:#00745e;border:0;padding:4px 0;background:none;font-size:13px}#status{margin-top:10px;font-size:13px;color:#466371}.effect{display:grid;grid-template-columns:115px 1fr 71px;align-items:center;gap:10px;font-size:14px;margin:13px 0}.effect div{position:relative;background:#f3f6f7;height:14px;border-radius:3px}.effect div:after{content:'';position:absolute;left:50%;height:100%;background:#9bb2b8;width:1px}.effect b{border-radius:3px;height:100%;position:absolute}.effect span:last-child{text-align:right;font-variant-numeric:tabular-nums}footer{padding:5px 0 32px;font-size:13px;color:#506872}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{padding:10px;text-align:right;border-bottom:1px solid #e2e8ea;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{color:#58707b;font-size:12px}tr.win{background:#e4f7ef}a{color:#00705c}.card .row h2{margin:0}.pad{margin:14px 0}button:disabled{opacity:.6}.error{color:#9f341d!important}
+@media(max-width:760px){.grid{display:block}header>div,main{padding:0 14px}nav{gap:12px;font-size:13px}.card{padding:16px}.bar{flex-wrap:wrap}.bar input{flex-basis:100%}.intro{padding-top:22px}.big{font-size:42px}.row{flex-wrap:wrap}.effect{grid-template-columns:98px 1fr 60px;font-size:13px}strong{font-size:18px}}
+</style>
+<header><div><strong><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="#7ae8bf" stroke-width="2.5"><path d="M6 6V23M23 6V10Q23 16 17 16H6"/><circle cx="6" cy="5" r="3"/><circle cx="23" cy="5" r="3"/><circle cx="6" cy="25" r="3"/></svg>RepoPulse</strong><nav><button class="active" onclick="tab(0)">Predictor</button><button onclick="tab(1)">Model report</button></nav></div></header>
+<main>
+<section id="predictor">
+<div class="intro"><div class="eyebrow">scikit-learn / scikit-learn &nbsp; · &nbsp; Research preview</div><h1>Time to first recorded review</h1><p class="muted">Estimate the wait from opening a pull request to its first archived external review, capped at seven days.</p></div>
+<div class="card"><div class="bar"><input aria-label="Pull request URL" id="url" value="https://github.com/scikit-learn/scikit-learn/pull/32058"><button class="primary" id="load" onclick="loadPR()">Load pull request</button><button onclick="sample()">Try another</button></div><div id="status" role="status"></div></div>
+<div class="grid"><div><div class="card">
+<div class="row"><h2>Opening snapshot</h2><span class="chip" id="mode">Archive</span></div>
+<p class="muted pad" id="source"></p>
+<form id="form"><div class="form" id="fields"></div>
+<button class="primary full">Estimate review time &nbsp; →</button></form>
+<small>Prior PRs counts earlier openings by the same author in this repository since January 2023. Use opening values for all fields.</small>
+</div></div>
+<div><div class="card result" aria-live="polite"><div class="eyebrow">Estimated capped wait · SVR</div><div id="hours" class="big"></div>
+<div id="eta"></div><div class="track"><b id="fill"></b><i id="mark"></i></div><div class="row"><small>0h</small><small id="base"></small><small>168h</small></div><div class="rule"></div><div id="outcome"></div><small id="delta"></small></div>
+<div class="card"><h2>What moved this estimate?</h2><div id="effects"></div><small>Hours vs. replacing one group at a time with reference inputs. Effects overlap and do not add up. Positive means longer.</small><details><summary class="link">See reference values</summary><small id="ref"></small></details></div>
+</div></div></section>
+<section id="report" hidden><div class="intro"><div class="eyebrow">Evaluation &nbsp; / &nbsp; time-based holdout</div><h1>Model report</h1><p id="summary"></p></div>
+<div class="card"><h2>Model comparison</h2><p class="muted">Ranked by mean validation MAE across three forward splits. The green row was selected before the 2025 test.</p><div class="scroll" id="ranking"></div><p class="warn" id="limitations"></p><small>MAE and RMSE in hours. Negative R² means more squared error than predicting the test mean. The training median is the constant MAE baseline.</small></div>
+<div class="card"><h2>Where predictions miss</h2><div class="scroll" id="slices"></div><small>Bias = prediction minus observed wait. Negative means underprediction. Each pair of rows partitions the same test set.</small></div>
+<div class="card"><h2>What counts as a review?</h2><p>First recorded review by someone other than the author, including approvals, requests for changes and submitted comment reviews. Ordinary discussion comments do not count. Obvious bot handles are excluded heuristically. Drafts are included.</p><p>We count from opening, even for drafts. No qualifying review in seven days means 168 hours, including closed or unreviewed PRs. Archive gaps can look like long waits. This is a historical model of one repository, not an SLA. In a six-PR spot check, #32058 had 46.7 hours in the GitHub API vs. 114.5 in the archive. The two sources can differ in coverage, event times and bot filtering.</p><p>Validation windows start January, May and September 2024. Seven days separate training and evaluation to allow labels to mature. Final fit uses openings before December 25, 2024. Test period is January–August 2025.</p></div></section>
+<footer>RepoPulse · Historical GitHub events, Jan 2023 – Aug 2025 &nbsp; · &nbsp; <button class="link" onclick="tab(1)">Method & limitations</button></footer>
+</main><script>
+const D=/*DATA*/, R=D.report,M=D.model,$=id=>document.getElementById(id);
+const labels=['Lines added','Lines removed','Files changed','Commits','Prior PRs','Opening day · UTC','Opening hour · UTC (0–23)'],keys=Object.keys(R.reference),days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+$('fields').innerHTML=keys.map((k,i)=>'<label>'+labels[i]+(i===5?'<select id="day">'+days.map((d,j)=>'<option value="'+j+'">'+d+'</option>').join('')+'</select>':'<input type="number" required id="'+k+'" min="'+(i===3?1:0)+'" max="'+[1e7,1e7,1e5,1e5,1e5,6,23][i]+'">')+'</label>').join('');
+let current=null,edited=false,seq=0;
+const fmt=n=>n.toFixed(1)+'h', dt=t=>new Date(t*1000).toISOString().slice(0,16).replace('T',' ')+' UTC';
+function estimate(x){
+ const a=[...keys.slice(0,5).map(k=>Math.log1p(x[k])),+(x.prior===0),+(x.day>=5),Math.sin(Math.PI*x.hour/12),Math.cos(Math.PI*x.hour/12),...days.map((_,i)=>+(x.day===i))].map((v,i)=>(v-M.mean[i])/M.scale[i]);
+ let y=M.bias;
+ for(let i=0;i<M.support.length;i++){let d=0;for(let j=0;j<a.length;j++)d+=(M.support[i][j]-a[j])**2;y+=M.dual[i]*Math.exp(-M.gamma*d)}
+ return Math.min(168,Math.max(0,y))
+}
+function show(){
+ const x=Object.fromEntries(keys.map(k=>[k,+$(k).value])),y=estimate(x);
+ $('hours').textContent=fmt(y);$('fill').style.width=y/1.68+'%';$('mark').style.left=R.avg/1.68+'%';$('base').textContent='Train mean '+fmt(R.avg);
+ $('eta').textContent=edited?'Custom opening scenario':(y>=168?'At the seven-day cap':'From opening · '+dt(current.ts+y*3600));
+ $('outcome').textContent=edited||current.actual==null?'Scenario only':current.actual===168?'No recorded review within 7 days':'Archived wait · '+fmt(current.actual);
+ if(!edited && current.id==='32058') $('outcome').textContent+=' · GitHub API audit 46.7h';
+ $('delta').textContent='Test MAE '+fmt(R.ranked[0].mae)+' · High uncertainty. Do not use as a promised deadline.';
+ let items=Object.entries({'Diff size':['added','removed'],'Files & commits':['files','commits'],'Prior PRs':['prior'],'Opening time':['day','hour']}).map(([name,g])=>[name,y-estimate({...x,...Object.fromEntries(g.map(k=>[k,R.reference[k]]))})]);
+ const max=Math.max(1,...items.map(v=>Math.abs(v[1])));
+ $('effects').innerHTML=items.map(([n,v])=>'<div class="effect"><span>'+n+'</span><div><b style="background:'+(v>0?'#bc611f':'#008569')+';width:'+Math.abs(v)*49/max+'%;left:'+(50+Math.min(0,v)*49/max)+'%"></b></div><span>'+(v>0?'+':'')+fmt(v)+'</span></div>').join('');
+}
+function snapshot(id,row,archive){
+ let [ts,prior,added,removed,files,commits,actual]=row,t=new Date(ts*1000);
+ current={ts,actual,id};edited=false;
+ [added,removed,files,commits,prior,(t.getUTCDay()+6)%7,t.getUTCHours()].forEach((v,i)=>$(keys[i]).value=v);
+ $('source').textContent='#'+id+' · '+dt(ts);
+ $('mode').textContent=archive?'Archive':'Live snapshot';
+ $('status').className='';
+ $('status').textContent=archive?(ts>=1735689600?'Held-out PR · Original opening data.':ts<1735084800?'Training example · In-sample estimate.':'Gap period · Excluded from training.'):'GitHub returned current counts, which may differ from opening. Enter opening values and prior PRs to simulate.';
+ if(!archive){edited=true;$('hours').textContent='—';for(let k of ['effects','eta','outcome','delta'])$(k).textContent='';$('fill').style.width='0';$('prior').focus()}else show()
+}
+async function loadPR(){
+ let s=++seq;let m=$('url').value.trim().match(/^https:\/\/github\.com\/scikit-learn\/scikit-learn\/pull\/([1-9]\d{0,8})\/?$/);
+ try{if(!m)throw Error('Use https://github.com/scikit-learn/scikit-learn/pull/NUMBER');
+ let id=m[1];if(D.rows[id])return snapshot(id,D.rows[id],true);
+ $('status').textContent='Checking public GitHub metadata…';
+ const res=await fetch('https://api.github.com/repos/scikit-learn/scikit-learn/pulls/'+id,{credentials:'omit',signal:AbortSignal.timeout(12000)});
+ if(!res.ok)throw Error('GitHub unavailable or PR not found. Use an archived example or enter values manually.');
+ let p=await res.json();if(s===seq)snapshot(id,[Date.parse(p.created_at)/1000,'',p.additions,p.deletions,p.changed_files,p.commits,null],false)
+ }catch(e){if(s===seq){$('status').className='error';$('status').textContent=e.message+' Previous snapshot retained.'}}
+}
+function sample(){let ids=Object.keys(D.rows).filter(k=>D.rows[k][0]>=1735689600);$('url').value='https://github.com/scikit-learn/scikit-learn/pull/'+ids[Math.floor(Math.random()*ids.length)];loadPR()}
+$('form').oninput=()=>{edited=true;$('source').textContent='Manual scenario · UTC';$('status').textContent='Editing a copy. Reload the PR to restore its original values.';$('mode').textContent='Scenario';$('outcome').textContent='Inputs changed · Run the estimate again';$('eta').textContent='';$('hours').textContent='—';$('effects').textContent='';$('fill').style.width='0'};
+$('form').onsubmit=e=>{e.preventDefault();show()};
+$('url').onkeydown=e=>{if(e.key==='Enter')loadPR()};
+function tab(i){$('predictor').hidden=!!i;$('report').hidden=!i;document.querySelectorAll('nav button').forEach((x,j)=>x.classList.toggle('active',i===j));window.scrollTo(0,0)}
+function table(h,rows){return '<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr class="'+(r[0]===R.winner?'win':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+$('ref').textContent=labels.map((x,i)=>x+' '+(i===5?'Tuesday':R.reference[keys[i]])).join(' · ');
+$('ranking').innerHTML=table(['Model','Settings','CV MAE','Test MAE','Test RMSE','Test R²'],R.ranked.map(r=>[r.name,r.params,r.cv.toFixed(2),r.mae,r.rmse,r.r2]));
+$('summary').textContent=R.total+' openings · '+R.train+' final training rows · '+R.test+' test rows · '+(R.capped*100).toFixed(1)+'% reached the seven-day cap.';
+$('slices').innerHTML=table(['Test segment','PRs','MAE','Bias'],R.slices.map(r=>[r.label,r.n,fmt(r.mae),fmt(r.bias)]));
+$('limitations').textContent='The selected SVR improves absolute error over the training median but has negative test R² and underestimates long waits. Use for exploration only.';
+loadPR()
+</script></html>
